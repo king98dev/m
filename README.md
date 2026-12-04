@@ -30,6 +30,15 @@ Everyone types the same **room** name, then presses **Connect**, then **Play**. 
 - Up to 10 players per room, as many rooms as you like.
 - Free instances get 750 hours a month, enough to stay on all month.
 
+## Check that multiplayer works
+
+Open `https://YOUR-SERVER.onrender.com/test` in any browser (phone, PC or the Quest browser) and press **Run test**.
+Two test players join a private room and check joining, movement, map votes, rounds, punches, knockouts and leaving.
+
+## Problem reports from the Quest app
+
+If the native Quest app can't start, it sends its startup log here. Read them at `https://YOUR-SERVER.onrender.com/logs`.
+
 ## Run it on your own PC (for testing)
 
 ```
@@ -37,3 +46,10 @@ node server.js
 ```
 
 Then connect the game to `ws://localhost:8080` (or `ws://YOUR-PC-IP:8080` from a Quest on the same Wi-Fi).
+
+## The store version of the game (/play)
+
+The `play/` folder is the web app version of Canopy Tag used for the Meta Horizon Store. It is served at
+`https://<your-server>/play/` along with its privacy policy at `/play/privacy.html`.
+After you package the app with Bubblewrap, set the `ASSETLINKS_JSON` environment variable on Render to the
+contents of the `assetlinks.json` file it makes; the server publishes it at `/.well-known/assetlinks.json`.
